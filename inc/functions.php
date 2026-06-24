@@ -1,9 +1,10 @@
 <?php
 include_once 'connection.php';
 
-function get_all_lines($sql){
+function get_all_lines($sql)
+{
     //echo $sql;
-    $req = mysqli_query(dbconnect(),$sql );
+    $req = mysqli_query(dbconnect(), $sql);
     if (!$req) {
         die('Erreur SQL : ' . mysqli_error(dbconnect()));
     }
@@ -15,9 +16,10 @@ function get_all_lines($sql){
     return $result;
 }
 
-function get_one_line($sql){
+function get_one_line($sql)
+{
 
-    $req = mysqli_query(dbconnect(),$sql );
+    $req = mysqli_query(dbconnect(), $sql);
     if (!$req) {
         die('Erreur SQL : ' . mysqli_error(dbconnect()));
     }
@@ -336,6 +338,7 @@ function search_employees($dept_no, $name, $age_min, $age_max)
             WHERE $where
             ORDER BY e.last_name, e.first_name
             LIMIT 200";
+    echo $sql;
     return get_all_lines($sql);
 }
 
